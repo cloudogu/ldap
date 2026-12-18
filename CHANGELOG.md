@@ -61,6 +61,10 @@ therefor to the volumecaimtemplate of the statefulset.
 ### Added
 - [#81] Added label `k8s.cloudogu.com/backup-scope` to include necessary k8s ressources in the backup for the ldap Helm-based component.
 
+### Fixed
+- Set ldap user and group ids before any other apk could install and takes them.
+  - Use docker sha reference for the alpine image to avoid those errors in the future
+
 ## [v2.6.10-6] - 2026-04-10
 ### Fixed
 - [#82] match-labels on network policies to work with lop-idp.
