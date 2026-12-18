@@ -28,6 +28,8 @@ app.kubernetes.io/managed-by: {{ .Release.Service }}
 
 {{- define "ldap.backupLabels"  -}}
 k8s.cloudogu.com/backup-scope: ldap
+{{/* Use Release.Name to be compatible with the default lop-idp component installation and with a standalone installtion as ldap component */}}
+k8s.cloudogu.com/component.name: {{ .Release.Name }}
 {{- end }}
 
 {{- define "cas.backupScaleDownLabels"  -}}
@@ -125,7 +127,7 @@ metadata:
   name: {{ $secretName }}
   labels:
     {{- include "ldap.labels" $root | nindent 4 }}
-    {{- include "ldap.backupLabels" . | nindent 4 }}
+    {{- include "ldap.backupLabels" $root | nindent 4 }}
 type: Opaque
 data:
   {{ $usernameKey | quote }}: {{ $username | b64enc | quote }}

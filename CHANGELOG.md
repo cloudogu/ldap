@@ -5,6 +5,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
+### Fixed
+- [#105] Fix restore of ldap by adding required label `k8s.cloudogu.com/component.name` to the backup labels and 
+therefor to the volumecaimtemplate of the statefulset.
+- Set ldap user and group ids before any other apk could install and takes them.
+    - Use docker sha reference for the alpine image to avoid those errors in the future
 
 ## [v2.6.15-4] - 2026-11-11
 ### Added
