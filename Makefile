@@ -1,5 +1,5 @@
 # Central configuration for both build paths.
-VERSION=2.6.15-4
+VERSION=2.6.15-5
 MAKEFILES_VERSION=10.9.1
 ARTIFACT_ID=ldap
 
