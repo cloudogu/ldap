@@ -1,5 +1,5 @@
 ARG DOGU_BASE_IMAGE=registry.cloudogu.com/official/base:3.24.1-3
-ARG ALPINE_BASE_IMAGE=alpine:3.24
+ARG ALPINE_BASE_IMAGE=alpine:3.24@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf
 ARG OPENLDAP_PKG_VER=2.6.15-r0
 
 FROM scratch AS ldap-resources
@@ -12,6 +12,8 @@ FROM ${ALPINE_BASE_IMAGE} AS ldap-common
 ARG OPENLDAP_PKG_VER
 
 RUN set -eux -o pipefail \
+    && addgroup -g 101 -S ldap \
+    && adduser -u 100 -S -G ldap -h /var/lib/openldap ldap \
     && apk update \
     && apk upgrade \
     && apk add --update openldap=${OPENLDAP_PKG_VER} openldap-clients openldap-back-mdb \
@@ -36,7 +38,7 @@ RUN set -eux -o pipefail \
 FROM ldap-common AS dogu
 
 LABEL NAME="official/ldap" \
-      VERSION="2.6.15-4" \
+      VERSION="2.6.15-5" \
       maintainer="hello@cloudogu.com"
 
 RUN set -eux -o pipefail \
